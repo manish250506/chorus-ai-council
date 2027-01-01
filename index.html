@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chorus AI Council</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <strong>✳ &nbsp; Chorus</strong
+        ><button id="connect">Accounts +</button>
+      </header>
+      <main>
+        <div class="art" aria-hidden="true"></div>
+        <small>MODEL COUNCIL</small>
+        <h1>One task, many minds.</h1>
+        <p>
+          Independent drafts → peer review → one combined answer.
+        </p>
+        <p id="storageNote">Session-only accounts: keys are not saved to browser storage. Revoke credentials at the provider if needed.</p>
+        <p class="privacy-summary">Public release candidate: no Gmail access. Provider keys are kept in memory until you reload or close this page. Your task and drafts go directly to selected AI providers when you run a real council.</p>
+        <section>
+          <textarea
+            id="prompt"
+            maxlength="6000"
+            placeholder="What should the council work on?"
+            aria-label="Task"
+          ></textarea>
+          <div class="row">
+            <button id="example">✧ Try an example</button
+            ><button id="demo">View scripted demo (no key)</button><button class="primary" id="run">Run council ↗</button>
+          </div>
+        </section>
+        <div id="status" role="status"></div>
+        <article hidden>
+          <div class="row">
+            <b>Combined answer</b><button id="copy">Copy</button>
+          </div>
+          <pre></pre>
+        </article>
+        <div id="drafts"></div>
+        <div class="row">
+          <h2>Your council</h2>
+          <label><input type="checkbox" id="paid" /> Include paid models</label>
+        </div>
+        <div class="grid"></div>
+        <button id="more">+ Add model</button>
+        <button id="less">Remove last</button>
+        <button id="all">Use all free models</button>
+        <button id="routerLogin">Connect OpenRouter</button><button id="testFree">Test free council</button><p>Free requests retry once or switch to an unused free model on the same account. No automatic paid retries.</p><div id="report" role="status"></div>
+        <label>Peer review rounds<select id="rounds"><option>1</option><option>2</option><option>3</option><option>0</option></select></label>
+        <button id="loadCatalog">Load / refresh model catalog</button><p id="catalog"></p>
+        <details>
+          <summary>Bring answers from other AI chats</summary>
+          <button id="copyTask">Copy task</button>
+          <a href="https://chatgpt.com/" target="_blank" rel="noreferrer">Open ChatGPT ↗</a> ·
+          <a href="https://claude.ai/new" target="_blank" rel="noreferrer">Open Claude ↗</a> · <a href="https://gemini.google.com/app" target="_blank" rel="noreferrer">Open Gemini ↗</a>
+          <p id="copied"></p>
+          <p>
+            Paste answers from your subscriptions. These are shared with your
+            selected models for synthesis.
+          </p>
+          <textarea
+            id="extra"
+            maxlength="8000"
+            placeholder="Paste one or more answers here"
+          ></textarea>
+        </details>
+        <details id="discoverProjects">
+          <summary>Discover open-source AI projects</summary>
+          <p>
+            Recent GitHub projects with license metadata. Review licenses and
+            code before use. Add a reference or documentation excerpt to your
+            task.
+          </p>
+          <div id="repos"></div>
+        </details>
+        <footer>
+          Each selected provider receives your task and shared drafts. The first successful model edits the final answer. API fees and rate limits apply. Check important claims.
+        </footer>
+      </main>
+      <dialog>
+        <h2>Model accounts</h2>
+        <div id="accounts"></div>
+        <p>Connect multiple accounts with separate spending-limited API keys. Keys are held in browser memory for this session only. Remove clears the in-memory copy. Revoke keys separately at the provider. Chat plans may require separate API billing.</p>
+        <select id="provider" aria-label="Provider"></select>
+        <a id="getkey" target="_blank" rel="noreferrer">Get provider key ↗</a>
+        <input id="alias" placeholder="Account label (e.g. Personal)" maxlength="40">
+        <input id="custom" placeholder="Optional model ID">
+        <input
+          type="password"
+          autocomplete="off"
+          placeholder="Provider API key"
+          id="key"
+        />
+        <p id="notice" role="status"></p><div class="row">
+          <button id="cancel">Close</button
+          ><button id="save" class="primary">Add account</button>
+        </div>
+      </dialog>
+    </div>
+    <script type="module" src="./src/council.js"></script>
+  </body>
+</html>
