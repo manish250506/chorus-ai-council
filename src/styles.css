@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  background: #f7f7f2;
+  color: #182e27;
+  font: 15px/1.5 system-ui;
+}
+header,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+header {
+  padding: 18px 5%;
+  border-bottom: 1px solid #dfe4dc;
+}
+strong {
+  font-size: 22px;
+  letter-spacing: -1px;
+}
+main {
+  max-width: 850px;
+  margin: 52px auto;
+  padding: 0 18px;
+  position: relative;
+}
+.art {
+  position: absolute;
+  right: 8%;
+  top: 34px;
+  pointer-events: none;
+}
+.art i {
+  position: absolute;
+  width: 135px;
+  height: 55px;
+  border: 1px solid #479969;
+  border-radius: 100%;
+  left: -68px;
+}
+small {
+  letter-spacing: 3px;
+  color: #337954;
+  font-weight: bold;
+}
+h1 {
+  font: normal clamp(35px, 6vw, 60px) Georgia;
+  letter-spacing: -2px;
+  margin: 10px 0;
+}
+p,
+footer,
+label {
+  font-size: 14px;
+  color: #55675f;
+  margin: 8px 0 18px;
+}
+button,
+select,
+input[type='password'] {
+  background: white;
+  border: 1px solid #d9e0da;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: inherit;
+  cursor: pointer;
+}
+button:hover {
+  border-color: #36825e;
+}
+.primary {
+  background: #164f3e;
+  color: white;
+  padding: 12px 20px;
+}
+button:disabled {
+  opacity: 0.55;
+}
+section,
+article,
+dialog,
+.card {
+  background: white;
+  border: 1px solid #dce3dc;
+  border-radius: 20px;
+  padding: 16px;
+}
+section {
+  box-shadow: 0 8px 26px #183e2910;
+  margin: 28px 0 12px;
+}
+textarea {
+  width: 100%;
+  min-height: 126px;
+  padding: 10px;
+  font-size: 17px;
+  resize: vertical;
+  border-radius: 12px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.card {
+  min-width: 0;
+}
+select,
+#key {
+  width: 100%;
+  margin-top: 14px;
+}
+.card span {
+  background: #def4df;
+  border-radius: 8px;
+  padding: 5px;
+  margin-right: 8px;
+}
+.card:nth-child(2) span {
+  background: #efe5ff;
+}
+.card:last-child span {
+  background: #ffe6cd;
+}
+h2 {
+  font: bold 20px system-ui;
+  margin: 24px 0 16px;
+}
+label {
+  margin: 10px 0 0;
+}
+details,
+footer {
+  padding: 18px 0;
+  border-top: 1px solid #dae1d8;
+  overflow-wrap: anywhere;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 16px/1.65 system-ui;
+}
+dialog {
+  max-width: min(420px, 94vw);
+  margin: auto;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #132c2566;
+}
+#key,
+article,
+#status {
+  margin: 14px 0;
+}
+a {
+  text-decoration: underline;
+  color: #216549;
+}
+@media (max-width: 820px) {
+  .art {
+    display: none;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  main {
+    margin-top: 30px;
+  }
+  button {
+    padding: 9px;
+    font-size: 13px;
+  }
+  .primary {
+    padding: 11px;
+  }
+  .card {
+    padding: 12px;
+  }
+}
+
+dialog input, #mail input {display:block;width:100%;padding:10px;border:1px solid #ccdcd3;border-radius:10px;margin:10px 0}
+#mail {position:relative}
+#mail a, #getkey {display:inline-block;margin:10px}
+#accounts div, #hits div {display:flex;justify-content:space-between;align-items:center;gap:6px;margin:8px 0;overflow-wrap:anywhere}
+.grid {margin-bottom:12px}
+#rounds {width:auto;margin-left:8px}
+#repos hr {margin:16px 0}
+#repos button {margin-right:8px}
+#more,#less,#all {margin:4px 2px}
+dialog {max-height:90vh;overflow:auto}
